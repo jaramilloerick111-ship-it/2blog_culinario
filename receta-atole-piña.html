@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atole de Piña - Blog Culinario</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+    background: linear-gradient(rgba(40, 241, 57, 0.986), rgb(252, 251, 251),rgb(248, 88, 88)), 
+                  url("imagenes/hero.jpg") no-repeat center/cover;
+      background-color: #fafafa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .header {
+      background: #30fd4c;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .header nav a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .header nav a:hover {
+      text-decoration: underline;
+    }
+
+    .receta-contenedor {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .tarjeta-receta {
+      background:linear-gradient(rgba(40, 241, 57, 0.986), rgb(252, 251, 251),rgb(248, 88, 88));
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      transition: transform 0.3s ease;
+    }
+    .tarjeta-receta:hover {
+      transform: translateY(-5px);
+    }
+    h2 {
+      margin-bottom: 10px;
+      color: #222;
+    }
+    ul, ol {
+      margin: 10px 0 10px 20px;
+    }
+
+    figure {
+      text-align: center;
+      margin: 20px 0;
+    }
+    figure img {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+    }
+    figcaption {
+      margin-top: 8px;
+      font-style: italic;
+      color: #555;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 15px;
+      background: rgb(248, 88, 88);
+      margin-top: 30px;
+      border-top: 1px solid #ddd;
+    }
+    .footer a {
+      color: #0e0d0c;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>Receta: Atole de Piña</h1>
+    <nav>
+      <a href="index.html">⬅ Volver al inicio</a>
+    </nav>
+  </header>
+
+  <main class="receta-contenedor">
+    <article class="tarjeta-receta">
+      <h2>Ingredientes</h2>
+      <ul>
+        <li>1 litro de agua</li>
+        <li>2 tazas de piña en trozos (natural)</li>
+        <li>½ taza de masa de maíz disuelta en agua</li>
+        <li>½ taza de azúcar (ajusta al gusto)</li>
+        <li>1 raja de canela</li>
+      </ul>
+    </article>
+
+    <article class="tarjeta-receta">
+      <h2>Preparación</h2>
+      <ol>
+        <li>Licúa la piña con una taza de agua hasta obtener un puré.</li>
+        <li>Hierve el resto del agua con la canela.</li>
+        <li>Agrega la piña licuada y deja hervir unos minutos.</li>
+        <li>Incorpora poco a poco la masa disuelta, moviendo constantemente.</li>
+        <li>Añade el azúcar y cocina a fuego bajo hasta que espese.</li>
+        <li>Sirve caliente.</li>
+      </ol>
+    </article>
+
+    <figure>
+      <img src="imagenes/atole-piña.jfif" alt="Atole de piña tradicional">
+      <figcaption>Atole de piña listo para deleitar, calientito y delicioso.</figcaption>
+    </figure>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 JARAMILLITO | <a href="index.html">Volver al blog</a></p>
+  </footer>
+</body>
+</html>

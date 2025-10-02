@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Culinario</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f5f7f8;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .header {
+      background: #57f171;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .header nav a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    .header nav a:hover {
+      text-decoration: underline;
+    }
+    .hero {
+      background: linear-gradient(rgb(126, 245, 79), rgb(245, 243, 243)), 
+                  url("imagenes/hero.jpg") no-repeat center/cover;
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-block;
+      background: #d6ddd3;
+      color: rgb(8, 8, 8);
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #fcfdfc;
+    }
+
+    .receta-contenedor {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    .receta-contenedor h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+    .tarjetas {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .tarjeta-receta {
+      background: white;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      max-width: 300px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .tarjeta-receta:hover {
+      transform: translateY(-5px);
+    }
+    .tarjeta-receta img {
+      background: #AFC1D6;
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .tarjeta-receta h3 {
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .categorias {
+      background: linear-gradient(rgb(243, 237, 237), rgb(248, 88, 88)), 
+                  url("imagenes/hero.jpg") no-repeat center/cover;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .grid-categorias {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .categoria {
+      background:  #f33939;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    /* 📌 NUEVA SECCIÓN MENÚ */
+    .menu {
+      background: linear-gradient( rgb(248, 88, 88),rgb(253, 68, 68));
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .menu h2 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    .grid-menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .item-menu {
+      
+    background: linear-gradient(rgba(40, 241, 57, 0.986), rgb(252, 251, 251),rgb(248, 88, 88));
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      text-align: center;
+    }
+    .item-menu:hover {
+      transform: translateY(-5px);
+    }
+    .item-menu img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .item-menu h3 {
+      margin-bottom: 10px;
+      color: #e23e3e;
+    }
+
+    .sobre-mi {
+      background:  #fa4343;
+      width: 100vw;
+      height: 40vh;
+      margin: 0px auto;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .newsletter {
+      background: #fa4343;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .newsletter form {
+      margin-top: 15px;
+    }
+    .newsletter input {
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      margin-right: 10px;
+    }
+    .newsletter button {
+      padding: 10px 20px;
+      border: none;
+      background: #e23e3e;
+      color: white;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .newsletter button:hover {
+      background: #f01722;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 15px;
+      background: #fa4343;
+      margin-top: 0px;
+      border-top: 1px solid #f86e6e;
+    }
+    .footer a {
+      color: #0e0d0c;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>🍴 Mi Blog Culinario</h1>
+    <nav>
+      <a href="#hero">Inicio</a>
+      <a href="#recetas">Recetas</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#menu">Menú</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section id="hero" class="hero">
+    <h2>😎Cosinando con jaramillito🍽</h2>
+    <p>Descubre recetas caseras, tradicionales y creativas para compartir en familia.</p>
+    <a href="#recetas" class="btn">Ver Recetas</a>
+  </section>
+
+  <main id="recetas" class="receta-contenedor">
+    <h2>🍴Recetas Destacadas🍴</h2>
+    <div class="tarjetas">
+      <article class="tarjeta-receta">
+        <img src="imagenes/atole-piña.jfif" alt="Atole de piña">
+        <h3>Atole de Piña</h3>
+        <p>Bebida tradicional mexicana hecha con piña natural, masa de maíz y canela.</p>
+        <a href="receta-atole-piña.html" class="btn">Ver receta</a>
+      </article>
+      <article class="tarjeta-receta">
+        <img src="imagenes/dulce.jfif" alt="Dulce de Chilacayote con Piloncillo">
+        <h3>Dulce de Chilacayote con Piloncillo</h3>
+        <p>Un postre tradicional y deliciosos para disfrutar con la familia.</p>
+        <a href="dulce.html" class="btn">Ver receta</a>
+      </article>
+      <article class="tarjeta-receta">
+        <img src="imagenes/tortitas.jfif" alt="Tortitas de Huauzontle en Salsa Roja">
+        <h3>Tortitas de Huauzontle en Salsa Roja</h3>
+        <p>Tortitas de Huauzontle en Salsa Roja tradiconales</p>
+        <a href="tortitas.html" class="btn">Ver receta</a>
+      </article>
+    </div>
+  </main>
+
+  <section id="categorias" class="categorias">
+    <h2>Categorias</h2>
+    <div class="grid-categorias">
+      <div class="categoria">Bebidas tradicionales🍸</div>
+      <div class="categoria">Comidas tradicionales mexicanas🥘</div>
+      <div class="categoria">Postres mexicanos🍮</div>
+    </div>
+  </section>
+
+
+  <section id="menu" class="menu">
+    <h2>🍽 Menú del Día 🍽</h2>
+    <div class="grid-menu">
+      <article class="item-menu">
+        <img src="imagenes/atole-piña.jfif" alt="Atole de Piña">
+        <h3>Atole de Piña</h3>
+        <p>Bebida tradicional mexicana hecha con piña natural, masa de maíz y canela.</p>
+        <p>$30l</p>
+      </article>
+      <article class="item-menu">
+        <img src="imagenes/dulce.jfif" alt="Dulce de Chilacayote con Piloncillo">
+        <h3>Dulce de Chilacayote con Piloncillo</h3>
+        <p>Un postre tradicional y delicioso para disfrutar con la familia.</p>
+        <p>$35 en platito</p>
+      </article>
+      <article class="item-menu">
+        <img src="imagenes/tortitas.jfif" alt="Tortitas de Huauzontle en Salsa Roja">
+        <h3>Tortitas de Huauzontle</h3>
+        <p>Tortitas de Huauzontle bañadas en salsa roja tradicional.</p>
+        <p>$100 el platillo.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="sobre-mi" class="sobre-mi">
+    <h2>Sobre mí</h2>
+    <p>¡Hola! Soy ERICK SAMUEL y esto es recetas jaramillito. Son recetas snsillas y muy practicas de preparar.</p>
+    <img src="imagenes/imagen.jfif">
+  </section>
+
+  <section id="contacto" class="newsletter">
+    <h2>Suscríbete</h2>
+    <p>Recibe nuevas recetas directamente en tu correo.</p>
+    <form>
+      <input type="email" placeholder="Tu correo electrónico" required>
+      <button type="submit">Suscribirme</button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <p>© ERICK SAMUEL JARAMILLO CUERO 2025</p>
+    <nav>
+      <a href="#hero">Inicio</a> | 
+      <a href="#recetas">Recetas</a> | 
+      <a href="#categorias">Categorias</a> |
+      <a href="#menu">Menú</a>
+    </nav>
+  </footer>
+</body>
+</html>
+
+
